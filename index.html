@@ -4,793 +4,133 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Will you forgive me? 💖</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Nunito for a cute, friendly rounded sans-serif look -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-start: #fde2e8;
-      --bg-end: #f9d5df;
-      --card-border: #f4a6b8;
-      --heading-color: #c2185b;
-      --btn-bg: #f48fb1;
-      --btn-hover: #f06292;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fde2e8, #f9d5df);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      overflow: hidden;
     }
-
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  font-family: 'Nunito', sans-serif;
-  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
-  min-height: 100vh;
-  margin: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  user-select: none;
-}
-
-/* Ambient floating hearts background */
-.hearts-bg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.bg-heart {
-  position: absolute;
-  bottom: -40px;
-  color: #f06292;
-  opacity: 0.45;
-  animation: floatUp linear infinite;
-  filter: drop-shadow(0 2px 4px rgba(194, 24, 91, 0.12));
-}
-
-@keyframes floatUp {
-  0% {
-    transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.5;
-  }
-  85% {
-    opacity: 0.4;
-  }
-  100% {
-    transform: translateY(-115vh) translateX(25px) rotate(25deg) scale(1.1);
-    opacity: 0;
-  }
-}
-
-/* Main Card */
-.card {
-  position: relative;
-  z-index: 10;
-  background: #ffffff;
-  border-radius: 20px;
-  border: 2px solid var(--card-border);
-  box-shadow:
-    0 18px 40px -12px rgba(194, 24, 91, 0.18),
-    0 4px 14px rgba(244, 143, 177, 0.2);
-  width: min(92vw, 420px);
-  padding: 2rem 1.75rem 2.25rem;
-  text-align: center;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
-}
-
-.card-enter {
-  animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes popIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.88) translateY(14px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-/* Cat image container */
-.cat-frame {
-  width: 175px;
-  height: 175px;
-  margin: 0 auto 1.25rem;
-  border-radius: 18px;
-  background: #fff5f7;
-  border: 2px solid #fce4ec;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 2px 8px rgba(244, 143, 177, 0.18);
-  transition: transform 0.3s ease;
-}
-
-.cat-frame svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.cat-wobble {
-  animation: gentleWobble 0.45s ease;
-}
-
-@keyframes gentleWobble {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  25% { transform: rotate(-3deg) scale(1.03); }
-  50% { transform: rotate(3deg) scale(1.03); }
-  75% { transform: rotate(-2deg) scale(1.01); }
-}
-
-/* Typography */
-.heading-text {
-  color: var(--heading-color);
-  font-weight: 800;
-  font-size: clamp(1.5rem, 5vw, 1.85rem);
-  line-height: 1.25;
-  margin-bottom: 0.4rem;
-}
-
-.caption-text {
-  color: #a34d6d;
-  font-size: 0.95rem;
-  font-weight: 600;
-  min-height: 1.4rem;
-  margin-bottom: 1.35rem;
-  transition: opacity 0.25s ease;
-}
-
-/* Buttons */
-.btn-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  min-height: 52px;
-  position: relative;
-}
-
-.btn-pink {
-  background: var(--btn-bg);
-  color: #3d1223;
-  font-weight: 700;
-  font-size: 1rem;
-  padding: 0.65rem 1.8rem;
-  border-radius: 12px;
-  border: 1.5px solid #e9759d;
-  box-shadow: 0 4px 10px rgba(244, 143, 177, 0.45);
-  cursor: pointer;
-  transition:
-    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-  white-space: nowrap;
-  touch-action: manipulation;
-}
-
-.btn-pink:hover {
-  background: var(--btn-hover);
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(240, 98, 146, 0.45);
-}
-
-#yesBtn {
-  z-index: 20;
-}
-
-#noBtn {
-  z-index: 30;
-}
-
-#noBtn.running {
-  position: fixed;
-  transition:
-    left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.2s ease;
-}
-
-/* Glowing heart in success state */
-.glow-heart {
-  display: inline-block;
-  font-size: 2.3rem;
-  margin-top: 0.5rem;
-  animation: heartbeat 1.25s ease-in-out infinite;
-  filter: drop-shadow(0 0 12px rgba(233, 30, 99, 0.55));
-}
-
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  14% { transform: scale(1.22); }
-  28% { transform: scale(1); }
-  42% { transform: scale(1.16); }
-  70% { transform: scale(1); }
-}
-
-/* Confetti / burst hearts */
-.burst-particle {
-  position: fixed;
-  pointer-events: none;
-  z-index: 50;
-  font-size: 1.5rem;
-  animation: burstFly var(--duration, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes burstFly {
-  0% {
-    transform: translate(0, 0) scale(0.4) rotate(0deg);
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
-    opacity: 0;
-  }
-}
-
-/* Subtle Replay button */
-.replay-btn {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  z-index: 40;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(6px);
-  border: 1.5px solid #f4a6b8;
-  color: #c2185b;
-  font-weight: 700;
-  font-size: 0.82rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(194, 24, 91, 0.12);
-  transition: all 0.2s ease;
-}
-
-.replay-btn:hover {
-  background: #ffffff;
-  transform: translateY(-1px);
-}
-
-.hidden {
-  display: none !important;
-}
+    .card {
+      background: #ffffff;
+      border: 2px solid #f4a6b8;
+      border-radius: 24px;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(214, 72, 114, 0.15);
+      position: relative;
+      z-index: 2;
+    }
+    .cat { font-size: 72px; line-height: 1; margin-bottom: 12px; }
+    h1 { color: #c2185b; font-size: 22px; margin-bottom: 8px; }
+    p { color: #6d4c5d; font-size: 15px; margin-bottom: 18px; min-height: 22px; }
+    .btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    #yesBtn { background: #ec407a; color: #fff; }
+    #yesBtn:hover { background: #d81b60; }
+    #noBtn { background: #fce4ec; color: #c2185b; border: 1px solid #f48fb1; }
+    #replayBtn { margin-top: 14px; background: #fce4ec; color: #c2185b; font-size: 13px; padding: 7px 16px; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <!-- Animated floating pastel hearts background -->
-  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
-
-  <!-- Main Card -->
-  <main class="card card-enter" id="mainCard">
-    <!-- QUESTION STATE -->
-    <section id="questionState">
-      <div class="cat-frame" id="catFrame">
-        <!-- SVG injected by JS -->
-      </div>
-
-  <h1 class="heading-text">Will you forgive me?</h1>
-  <p class="caption-text" id="catCaption">I'm really sorry... 🥺</p>
-
-  <div class="btn-row" id="btnRow">
-    <button id="yesBtn" class="btn-pink" type="button">Yes</button>
-    <button id="noBtn" class="btn-pink" type="button">No</button>
+  <div class="card" id="mainCard">
+    <div class="cat" id="catEmoji">🥺</div>
+    <h1 id="title">Will you forgive me?</h1>
+    <p id="subtitle">I'm really, truly sorry 💖</p>
+    <div class="btns" id="btnGroup">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+    <button id="replayBtn" class="hidden">Replay</button>
   </div>
-</section>
-
-<!-- SUCCESS STATE -->
-<section id="successState" class="hidden">
-  <div class="cat-frame" id="happyCatFrame">
-    <!-- Happy kitten holding glowing heart SVG -->
-    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Happy kitten holding a glowing pink heart">
-      <defs>
-        <linearGradient id="happyBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f8e8ee"/>
-          <stop offset="100%" stop-color="#e8d5de"/>
-        </linearGradient>
-        <radialGradient id="heartGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ff80ab" stop-opacity="0.75"/>
-          <stop offset="100%" stop-color="#ff80ab" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="pinkHeartGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ff80ab"/>
-          <stop offset="50%" stop-color="#ec407a"/>
-          <stop offset="100%" stop-color="#ad1457"/>
-        </linearGradient>
-      </defs>
-      <rect width="200" height="200" rx="18" fill="url(#happyBg)"/>
-
-      <!-- "For you" text beside kitten -->
-      <text x="20" y="56" font-family="Nunito, sans-serif" font-weight="800" font-size="18" fill="#ffffff" stroke="#c2185b" stroke-width="0.6">For you</text>
-
-      <!-- Kitten ears -->
-      <path d="M96 74 L106 38 L130 62 Z" fill="#d7a882"/>
-      <path d="M104 68 L109 47 L123 62 Z" fill="#f7c8d0"/>
-      <path d="M142 64 L164 42 L170 80 Z" fill="#d7a882"/>
-      <path d="M148 64 L161 50 L164 74 Z" fill="#f7c8d0"/>
-
-      <!-- Kitten body -->
-      <ellipse cx="132" cy="148" rx="42" ry="44" fill="#fffaf5"/>
-      <path d="M92 140 Q132 108 170 140 L168 185 L94 185 Z" fill="#e5be9e" opacity="0.4"/>
-
-      <!-- Kitten head -->
-      <ellipse cx="132" cy="96" rx="40" ry="35" fill="#fffaf5"/>
-      <!-- Tabby forehead patches -->
-      <path d="M104 70 Q132 56 160 72 Q150 86 132 82 Q114 86 104 70 Z" fill="#c7956d"/>
-      <path d="M126 65 L130 78 M136 65 L134 78" stroke="#8d6242" stroke-width="2.5" stroke-linecap="round"/>
-
-      <!-- Big happy shining eyes -->
-      <ellipse cx="116" cy="98" rx="7.5" ry="8.5" fill="#2c1d18"/>
-      <circle cx="113.5" cy="95" r="3" fill="#ffffff"/>
-      <circle cx="119" cy="101" r="1.4" fill="#ffffff"/>
-
-      <ellipse cx="148" cy="98" rx="7.5" ry="8.5" fill="#2c1d18"/>
-      <circle cx="145.5" cy="95" r="3" fill="#ffffff"/>
-      <circle cx="151" cy="101" r="1.4" fill="#ffffff"/>
-
-      <!-- Rosy cheeks -->
-      <ellipse cx="105" cy="108" rx="7" ry="4" fill="#f48fb1" opacity="0.55"/>
-      <ellipse cx="158" cy="108" rx="7" ry="4" fill="#f48fb1" opacity="0.55"/>
-
-      <!-- Nose & cute smile -->
-      <path d="M128 106 Q132 104 136 106 L132 110 Z" fill="#e57399"/>
-      <path d="M124 113 Q128 117 132 112 Q136 117 140 113" fill="none" stroke="#6d4c41" stroke-width="2" stroke-linecap="round"/>
-
-      <!-- Glowing Heart -->
-      <circle cx="72" cy="126" r="40" fill="url(#heartGlow)"/>
-      <path d="M72 152 C72 152 38 130 38 107 C38 94 48 86 59 86 C66 86 70 90 72 95 C74 90 78 86 85 86 C96 86 106 94 106 107 C106 130 72 152 72 152 Z" fill="url(#pinkHeartGrad)"/>
-      <!-- Heart highlight -->
-      <ellipse cx="55" cy="102" rx="7" ry="4.5" transform="rotate(-25 55 102)" fill="#ffd1e3" opacity="0.65"/>
-
-      <!-- Kitten paws holding the heart -->
-      <ellipse cx="97" cy="133" rx="13" ry="9" transform="rotate(-12 97 133)" fill="#fffaf5" stroke="#e2c7b1" stroke-width="1.5"/>
-      <ellipse cx="47" cy="136" rx="11" ry="8" transform="rotate(16 47 136)" fill="#fffaf5" stroke="#e2c7b1" stroke-width="1.5"/>
-
-      <!-- Tiny floating sparkles -->
-      <text x="86" y="46" font-size="14">✨</text>
-      <text x="166" y="128" font-size="12">💗</text>
-    </svg>
-  </div>
-
-  <h1 class="heading-text">I knew you would forgive me!</h1>
-  <div class="glow-heart" aria-hidden="true">💖</div>
-</section>
-  </main>
-
-  <!-- Subtle Replay Button -->
-  <button id="replayBtn" class="replay-btn hidden" type="button" aria-label="Replay apology">
-    ↻ Replay
-  </button>
 
   <script>
-    (function () {
-      // Cute embedded SVG cat states so zero external images can ever break
-      const catStates = [
-        {
-          caption: "Please forgive me, I'm really sorry! 🥺",
-          noText: "No",
-          svg: `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pleading big eyes orange cat">
-              <rect width="200" height="200" rx="18" fill="#fdf1f4"/>
-              <path d="M52 76 L62 32 L92 58 Z" fill="#f3a668"/>
-              <path d="M62 70 L68 42 L85 60 Z" fill="#f8c8c8"/>
-              <path d="M148 76 L138 32 L108 58 Z" fill="#f3a668"/>
-              <path d="M138 70 L132 42 L115 60 Z" fill="#f8c8c8"/>
-              <ellipse cx="100" cy="166" rx="56" ry="38" fill="#fffaf3"/>
-              <ellipse cx="100" cy="108" rx="54" ry="48" fill="#f6b274"/>
-              <ellipse cx="100" cy="126" rx="34" ry="26" fill="#fffaf3"/>
-              <path d="M88 64 L92 78 M100 62 L100 79 M112 64 L108 78" stroke="#d98845" stroke-width="4" stroke-linecap="round"/>
-              <path d="M66 90 Q78 82 88 89" fill="none" stroke="#b56c31" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M134 90 Q122 82 112 89" fill="none" stroke="#b56c31" stroke-width="3.2" stroke-linecap="round"/>
-              <ellipse cx="78" cy="106" rx="12" ry="13.5" fill="#2c1e18"/>
-              <circle cx="74" cy="101" r="4.5" fill="#ffffff"/>
-              <circle cx="82" cy="111" r="2.2" fill="#ffffff"/>
-              <ellipse cx="78" cy="117" rx="8" ry="2.5" fill="#81d4fa" opacity="0.65"/>
-              <ellipse cx="122" cy="106" rx="12" ry="13.5" fill="#2c1e18"/>
-              <circle cx="118" cy="101" r="4.5" fill="#ffffff"/>
-              <circle cx="126" cy="111" r="2.2" fill="#ffffff"/>
-              <ellipse cx="122" cy="117" rx="8" ry="2.5" fill="#81d4fa" opacity="0.65"/>
-              <path d="M94 120 Q100 117 106 120 L100 126 Z" fill="#f0809b"/>
-              <path d="M90 135 Q100 129 110 135" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linecap="round"/>
-              <ellipse cx="62" cy="120" rx="8" ry="4.5" fill="#f48fb1" opacity="0.38"/>
-              <ellipse cx="138" cy="120" rx="8" ry="4.5" fill="#f48fb1" opacity="0.38"/>
-            </svg>`
-        },
-        {
-          caption: "I never meant to hurt you, please give me another chance 💕",
-          noText: "Are you sure?",
-          svg: `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Teary-eyed sniffing tabby cat">
-              <rect width="200" height="200" rx="18" fill="#f7ebf0"/>
-              <path d="M52 80 L48 40 L86 62 Z" fill="#c79f82"/>
-              <path d="M58 76 L55 50 L80 65 Z" fill="#f5c6cb"/>
-              <path d="M148 80 L152 40 L114 62 Z" fill="#c79f82"/>
-              <path d="M142 76 L145 50 L120 65 Z" fill="#f5c6cb"/>
-              <ellipse cx="100" cy="168" rx="54" ry="36" fill="#ebe0d6"/>
-              <ellipse cx="100" cy="110" rx="52" ry="46" fill="#c79f82"/>
-              <ellipse cx="100" cy="128" rx="34" ry="25" fill="#fdf8f3"/>
-              <path d="M84 68 L90 82 M100 66 L100 82 M116 68 L110 82" stroke="#7d5d46" stroke-width="4" stroke-linecap="round"/>
-              <ellipse cx="77" cy="108" rx="13.5" ry="15" fill="#231712"/>
-              <circle cx="72" cy="102" r="5" fill="#ffffff"/>
-              <circle cx="82" cy="114" r="2.6" fill="#ffffff"/>
-              <path d="M67 118 Q77 126 87 118" fill="#81d4fa" opacity="0.8"/>
-              <ellipse cx="123" cy="108" rx="13.5" ry="15" fill="#231712"/>
-              <circle cx="118" cy="102" r="5" fill="#ffffff"/>
-              <circle cx="128" cy="114" r="2.6" fill="#ffffff"/>
-              <path d="M113 118 Q123 126 133 118" fill="#81d4fa" opacity="0.8"/>
-              <path d="M67 123 Q62 134 67 139 Q72 134 67 123 Z" fill="#64b5f6"/>
-              <path d="M133 123 Q128 134 133 139 Q138 134 133 123 Z" fill="#64b5f6"/>
-              <path d="M94 122 Q100 119 106 122 L100 128 Z" fill="#f0809b"/>
-              <path d="M88 138 Q94 132 100 137 Q106 132 112 138" fill="none" stroke="#5d4037" stroke-width="2.6" stroke-linecap="round"/>
-              <ellipse cx="74" cy="158" rx="12" ry="10" fill="#fdf8f3" stroke="#d5c1b2" stroke-width="1.5"/>
-              <ellipse cx="126" cy="158" rx="12" ry="10" fill="#fdf8f3" stroke="#d5c1b2" stroke-width="1.5"/>
-            </svg>`
-        },
-        {
-          caption: "Look at my sad little face... how can you say no? 😭",
-          noText: "Please?",
-          svg: `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute cat holding a tiny sorry sign">
-              <rect width="200" height="200" rx="18" fill="#fff0f3"/>
-              <!-- Ears -->
-              <path d="M56 72 L60 32 L90 56 Z" fill="#f5f5f5" stroke="#d6c6cc" stroke-width="2"/>
-              <path d="M64 66 L66 42 L84 58 Z" fill="#f8c8d4"/>
-              <path d="M144 72 L140 32 L110 56 Z" fill="#f5f5f5" stroke="#d6c6cc" stroke-width="2"/>
-              <path d="M136 66 L134 42 L116 58 Z" fill="#f8c8d4"/>
-              <!-- Head -->
-              <ellipse cx="100" cy="96" rx="48" ry="40" fill="#ffffff" stroke="#e2d2d8" stroke-width="2"/>
-              <!-- Sad eyes -->
-              <ellipse cx="80" cy="94" rx="8.5" ry="10" fill="#2c1d18"/>
-              <circle cx="77" cy="90" r="3.2" fill="#fff"/>
-              <ellipse cx="120" cy="94" rx="8.5" ry="10" fill="#2c1d18"/>
-              <circle cx="117" cy="90" r="3.2" fill="#fff"/>
-              <!-- Worried brows -->
-              <path d="M68 80 Q78 74 88 80" fill="none" stroke="#a68a93" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M132 80 Q122 74 112 80" fill="none" stroke="#a68a93" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Nose & mouth -->
-              <path d="M95 104 Q100 101 105 104 L100 109 Z" fill="#f0809b"/>
-              <path d="M92 115 Q100 110 108 115" fill="none" stroke="#7d5c66" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Tiny Sorry Sign -->
-              <rect x="44" y="130" width="112" height="44" rx="10" fill="#fff8fa" stroke="#f06292" stroke-width="2.5"/>
-              <text x="100" y="159" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="22" fill="#c2185b">SORRY</text>
-              <!-- Paws holding sign -->
-              <ellipse cx="48" cy="152" rx="11" ry="9" fill="#ffffff" stroke="#e2d2d8" stroke-width="2"/>
-              <ellipse cx="152" cy="152" rx="11" ry="9" fill="#ffffff" stroke="#e2d2d8" stroke-width="2"/>
-            </svg>`
-        },
-        {
-          caption: "I promise to be better and make you smile every day! 🌸",
-          noText: "Don't do this!",
-          svg: `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute cat with paws together begging">
-              <rect width="200" height="200" rx="18" fill="#fcecf2"/>
-              <!-- Ears -->
-              <path d="M54 78 L62 34 L94 60 Z" fill="#b0bec5"/>
-              <path d="M62 72 L67 45 L86 62 Z" fill="#f8bbd0"/>
-              <path d="M146 78 L138 34 L106 60 Z" fill="#b0bec5"/>
-              <path d="M138 72 L133 45 L114 62 Z" fill="#f8bbd0"/>
-              <!-- Body -->
-              <ellipse cx="100" cy="164" rx="50" ry="38" fill="#cfd8dc"/>
-              <!-- Head -->
-              <ellipse cx="100" cy="102" rx="48" ry="42" fill="#cfd8dc"/>
-              <ellipse cx="100" cy="118" rx="30" ry="22" fill="#eceff1"/>
-              <!-- Sparkling pleading eyes -->
-              <ellipse cx="79" cy="100" rx="11" ry="12.5" fill="#263238"/>
-              <circle cx="75" cy="95" r="4" fill="#fff"/>
-              <circle cx="83" cy="104" r="2" fill="#fff"/>
-              <ellipse cx="121" cy="100" rx="11" ry="12.5" fill="#263238"/>
-              <circle cx="117" cy="95" r="4" fill="#fff"/>
-              <circle cx="125" cy="104" r="2" fill="#fff"/>
-              <!-- Cheeks & mouth -->
-              <ellipse cx="64" cy="112" rx="8" ry="4.5" fill="#f48fb1" opacity="0.5"/>
-              <ellipse cx="136" cy="112" rx="8" ry="4.5" fill="#f48fb1" opacity="0.5"/>
-              <path d="M95 112 Q100 109 105 112 L100 117 Z" fill="#f0809b"/>
-              <path d="M92 124 Q100 119 108 124" fill="none" stroke="#455a64" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Paws pressed together begging -->
-              <ellipse cx="90" cy="156" rx="10" ry="18" transform="rotate(14 90 156)" fill="#eceff1" stroke="#b0bec5" stroke-width="2"/>
-              <ellipse cx="110" cy="156" rx="10" ry="18" transform="rotate(-14 110 156)" fill="#eceff1" stroke="#b0bec5" stroke-width="2"/>
-              <text x="148" y="54" font-size="18">🌸</text>
-            </svg>`
-        },
-        {
-          caption: "My heart feels so tiny without your smile 💔",
-          noText: "Really?",
-          svg: `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blushing shy cat with drooping ears">
-              <rect width="200" height="200" rx="18" fill="#f9eaf0"/>
-              <!-- Drooping ears -->
-              <path d="M56 96 L32 68 L74 72 Z" fill="#f5c69c"/>
-              <path d="M144 96 L168 68 L126 72 Z" fill="#f5c69c"/>
-              <!-- Body -->
-              <ellipse cx="100" cy="168" rx="52" ry="34" fill="#fff7ee"/>
-              <!-- Head -->
-              <ellipse cx="100" cy="112" rx="50" ry="42" fill="#f7cea8"/>
-              <!-- Shy blushing cheeks -->
-              <ellipse cx="64" cy="120" rx="11" ry="6" fill="#ff80ab" opacity="0.55"/>
-              <ellipse cx="136" cy="120" rx="11" ry="6" fill="#ff80ab" opacity="0.55"/>
-              <!-- Shy looking-down eyes -->
-              <path d="M70 110 Q80 120 90 110" fill="none" stroke="#4e342e" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M110 110 Q120 120 130 110" fill="none" stroke="#4e342e" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- Tiny nose & wobbly mouth -->
-              <path d="M95 120 Q100 117 105 120 L100 125 Z" fill="#e57399"/>
-              <path d="M92 133 Q96 129 100 133 Q104 129 108 133" fill="none" stroke="#5d4037" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- Broken heart floating above -->
-              <text x="138" y="54" font-size="22">💔</text>
-            </svg>`
-        },
-        {
-          caption: "I'll give you unlimited hugs and treats if you say yes! 🍫",
-          noText: "Think again!",
-          svg: `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lying dramatically sad orange cat">
-              <rect width="200" height="200" rx="18" fill="#f6e7ed"/>
-              <!-- Floor shadow -->
-              <ellipse cx="100" cy="158" rx="74" ry="16" fill="#e6cdd7"/>
-              <!-- Melted lying body -->
-              <ellipse cx="100" cy="142" rx="68" ry="26" fill="#f6b274"/>
-              <path d="M158 144 Q182 138 178 158" fill="none" stroke="#d98845" stroke-width="9" stroke-linecap="round"/>
-              <!-- Head flat on paws -->
-              <ellipse cx="76" cy="126" rx="40" ry="30" fill="#f6b274"/>
-              <path d="M44 106 L40 82 L64 98 Z" fill="#f3a668"/>
-              <path d="M106 106 L114 82 L88 98 Z" fill="#f3a668"/>
-              <!-- Waterfall tears -->
-              <rect x="52" y="128" width="9" height="28" rx="4.5" fill="#81d4fa" opacity="0.78"/>
-              <rect x="91" y="128" width="9" height="28" rx="4.5" fill="#81d4fa" opacity="0.78"/>
-              <!-- Dramatic closed eyes -->
-              <path d="M49 124 L65 129" stroke="#4e342e" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M103 124 L87 129" stroke="#4e342e" stroke-width="3.2" stroke-linecap="round"/>
-              <!-- Dramatic open wail mouth -->
-              <ellipse cx="76" cy="140" rx="7" ry="5" fill="#c2185b"/>
-              <!-- Floating treat icon -->
-              <text x="136" y="72" font-size="22">🍫</text>
-              <text x="26" y="64" font-size="18">💧</text>
-            </svg>`
-        },
-        {
-          caption: "Pretty please with a cherry on top? 🥹",
-          noText: "I'm begging you!",
-          svg: `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute cat peeking with a tiny flower">
-              <rect width="200" height="200" rx="18" fill="#fff0f5"/>
-              <!-- Ears -->
-              <path d="M56 102 L60 60 L90 86 Z" fill="#fffaf3" stroke="#e0c8d0" stroke-width="2"/>
-              <path d="M63 94 L66 70 L84 88 Z" fill="#f8bbd0"/>
-              <path d="M144 102 L140 60 L110 86 Z" fill="#fffaf3" stroke="#e0c8d0" stroke-width="2"/>
-              <path d="M137 94 L134 70 L116 88 Z" fill="#f8bbd0"/>
-              <!-- Head peeking up -->
-              <ellipse cx="100" cy="128" rx="48" ry="42" fill="#fffaf3" stroke="#e0c8d0" stroke-width="2"/>
-              <!-- Big hopeful eyes -->
-              <ellipse cx="80" cy="122" rx="10.5" ry="11.5" fill="#2c1e18"/>
-              <circle cx="76" cy="117" r="4" fill="#fff"/>
-              <circle cx="83" cy="126" r="2" fill="#fff"/>
-              <ellipse cx="120" cy="122" rx="10.5" ry="11.5" fill="#2c1e18"/>
-              <circle cx="116" cy="117" r="4" fill="#fff"/>
-              <circle cx="123" cy="126" r="2" fill="#fff"/>
-              <!-- Nose & tiny smile -->
-              <path d="M95 134 Q100 131 105 134 L100 139 Z" fill="#f0809b"/>
-              <path d="M93 144 Q100 148 107 144" fill="none" stroke="#6d4c41" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Bottom peeking wall -->
-              <rect x="0" y="158" width="200" height="42" fill="#f8c8d8"/>
-              <!-- Paws on wall -->
-              <ellipse cx="70" cy="158" rx="14" ry="9" fill="#fffaf3" stroke="#e0c8d0" stroke-width="2"/>
-              <ellipse cx="130" cy="158" rx="14" ry="9" fill="#fffaf3" stroke="#e0c8d0" stroke-width="2"/>
-              <!-- Tiny flower offered -->
-              <path d="M126 154 L138 118" stroke="#66bb6a" stroke-width="3.5" stroke-linecap="round"/>
-              <text x="128" y="122" font-size="22">🌷</text>
-            </svg>`
-        },
-        {
-          caption: "My heart hurts! Just tap Yes already... 💗",
-          noText: "My heart hurts!",
-          svg: `
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pleading big eyes orange cat holding a tiny flower">
-              <rect width="200" height="200" rx="18" fill="#fdf1f4"/>
-              <path d="M52 76 L62 32 L92 58 Z" fill="#f3a668"/>
-              <path d="M62 70 L68 42 L85 60 Z" fill="#f8c8c8"/>
-              <path d="M148 76 L138 32 L108 58 Z" fill="#f3a668"/>
-              <path d="M138 70 L132 42 L115 60 Z" fill="#f8c8c8"/>
-              <ellipse cx="100" cy="166" rx="56" ry="38" fill="#fffaf3"/>
-              <ellipse cx="100" cy="108" rx="54" ry="48" fill="#f6b274"/>
-              <ellipse cx="100" cy="126" rx="34" ry="26" fill="#fffaf3"/>
-              <ellipse cx="78" cy="106" rx="12" ry="13.5" fill="#2c1e18"/>
-              <circle cx="74" cy="101" r="4.5" fill="#ffffff"/>
-              <ellipse cx="122" cy="106" rx="12" ry="13.5" fill="#2c1e18"/>
-              <circle cx="118" cy="101" r="4.5" fill="#ffffff"/>
-              <path d="M94 120 Q100 117 106 120 L100 126 Z" fill="#f0809b"/>
-              <path d="M90 135 Q100 129 110 135" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linecap="round"/>
-              <text x="142" y="64" font-size="22">🥺</text>
-            </svg>`
-        }
-      ];
+    const cats = ["🥺", "😿", "🙏", "😢", "💔", "😭", "🐾"];
+    const msgs = [
+      "Please? I didn't mean to upset you 🥺",
+      "Pretty please? I'm begging you!",
+      "My heart hurts when you're mad at me 💔",
+      "I promise to make it up to you!",
+      "Don't do this to me... forgive me?",
+      "Think again! I love you so much!",
+      "Okay I'm literally crying now 😭"
+    ];
+    const noLabels = ["Are you sure?", "Please?", "Don't do this!", "Really?", "Think again!", "I'm begging!", "Nooo!"];
 
-      const heartsBg = document.getElementById('heartsBg');
-      const catFrame = document.getElementById('catFrame');
-      const catCaption = document.getElementById('catCaption');
-      const yesBtn = document.getElementById('yesBtn');
-      const noBtn = document.getElementById('noBtn');
-      const questionState = document.getElementById('questionState');
-      const successState = document.getElementById('successState');
-      const replayBtn = document.getElementById('replayBtn');
-      const mainCard = document.getElementById('mainCard');
+    let count = 0;
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const catEmoji = document.getElementById("catEmoji");
+    const title = document.getElementById("title");
+    const subtitle = document.getElementById("subtitle");
+    const btnGroup = document.getElementById("btnGroup");
+    const replayBtn = document.getElementById("replayBtn");
 
-      let dodgeCount = 0;
-      let yesScale = 1;
-      let isCelebrated = false;
+    function dodge() {
+      const pad = 16;
+      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - noBtn.offsetHeight - pad);
+      noBtn.style.position = "fixed";
+      noBtn.style.zIndex = "999";
+      noBtn.style.left = (pad + Math.random() * (maxX - pad)) + "px";
+      noBtn.style.top = (pad + Math.random() * (maxY - pad)) + "px";
 
-      // Populate floating pastel hearts in the background
-      function createBackgroundHearts() {
-        const heartChars = ['❤', '💗', '💕', '💖', '♥'];
-        const count = 20;
-        for (let i = 0; i < count; i) {
-          const el = document.createElement('span');
-          el.className = 'bg-heart';
-          el.textContent = heartChars[i % heartChars.length];
-          el.style.left = `${Math.random() * 100}%`;
-          el.style.fontSize = `${11 + Math.random() * 16}px`;
-          el.style.animationDuration = `${8 + Math.random() * 10}s`;
-          el.style.animationDelay = `${-Math.random() * 16}s`;
-          heartsBg.appendChild(el);
-        }
-      }
+      catEmoji.textContent = cats[count % cats.length];
+      subtitle.textContent = msgs[count % msgs.length];
+      noBtn.textContent = noLabels[count % noLabels.length];
 
-      // Render current cat state
-      function updateCatState(index) {
-        const state = catStates[index % catStates.length];
-        catFrame.innerHTML = state.svg;
-        catCaption.textContent = state.caption;
-        noBtn.textContent = state.noText;
-        catFrame.classList.remove('cat-wobble');
-        void catFrame.offsetWidth; // trigger reflow
-        catFrame.classList.add('cat-wobble');
-      }
+      const scale = Math.min(1 + (count + 1) * 0.12, 1.8);
+      yesBtn.style.transform = `scale(${scale})`;
+      count++;
+    }
 
-      // Move "No" button to a safe random position inside the visible viewport
-      function moveNoButton(event) {
-        if (isCelebrated) return;
-        if (event) {
-          event.preventDefault();
-        }
+    noBtn.addEventListener("mouseenter", dodge);
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); dodge(); });
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); }, { passive: false });
 
-        dodgeCount;
+    yesBtn.addEventListener("click", () => {
+      catEmoji.textContent = "🥰";
+      title.textContent = "For you 💖";
+      subtitle.textContent = "I knew you would forgive me!";
+      btnGroup.classList.add("hidden");
+      noBtn.style.display = "none";
+      replayBtn.classList.remove("hidden");
+    });
 
-        // Switch to an even sadder cat expression
-        updateCatState(dodgeCount);
-
-        // Grow "Yes" button slightly each time "No" is dodged
-        yesScale = Math.min(1.65, yesScale + 0.08);
-        yesBtn.style.transform = `scale(${yesScale})`;
-
-        // Ensure fixed positioning for viewport-wide runaway
-        noBtn.classList.add('running');
-
-        const btnRect = noBtn.getBoundingClientRect();
-        const pad = 20;
-        const maxLeft = Math.max(pad, window.innerWidth - btnRect.width - pad);
-        const maxTop = Math.max(pad, window.innerHeight - btnRect.height - pad);
-
-        let newLeft = pad + Math.random() * (maxLeft - pad);
-        let newTop = pad + Math.random() * (maxTop - pad);
-
-        // Avoid landing directly on top of the "Yes" button
-        const yesRect = yesBtn.getBoundingClientRect();
-        for (let attempt = 0; attempt < 8; attempt) {
-          const overlapsYes =
-            newLeft < yesRect.right + 20 &&
-            newLeft + btnRect.width > yesRect.left - 20 &&
-            newTop < yesRect.bottom + 20 &&
-            newTop + btnRect.height > yesRect.top - 20;
-
-          if (!overlapsYes) break;
-          newLeft = pad + Math.random() * (maxLeft - pad);
-          newTop = pad + Math.random() * (maxTop - pad);
-        }
-
-        noBtn.style.left = `${newLeft}px`;
-        noBtn.style.top = `${newTop}px`;
-      }
-
-      // Joyful heart confetti burst when "Yes" is clicked
-      function triggerHeartBurst() {
-        const emojis = ['💖', '💗', '💕', '💘', '🌸', '✨', '❤'];
-        const originX = window.innerWidth / 2;
-        const originY = window.innerHeight / 2;
-        const total = 42;
-
-        for (let i = 0; i < total; i) {
-          const particle = document.createElement('span');
-          particle.className = 'burst-particle';
-          particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-
-          const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
-          const velocity = 120 + Math.random() * Math.min(window.innerWidth, 420) * 0.55;
-          const tx = Math.cos(angle) * velocity;
-          const ty = Math.sin(angle) * velocity - 40;
-          const rot = (Math.random() - 0.5) * 360;
-          const duration = 1.0 + Math.random() * 0.8;
-
-          particle.style.left = `${originX}px`;
-          particle.style.top = `${originY}px`;
-          particle.style.fontSize = `${1 + Math.random() * 1.1}rem`;
-          particle.style.setProperty('--tx', `${tx}px`);
-          particle.style.setProperty('--ty', `${ty}px`);
-          particle.style.setProperty('--rot', `${rot}deg`);
-          particle.style.setProperty('--duration', `${duration}s`);
-
-          document.body.appendChild(particle);
-          setTimeout(() => particle.remove(), duration * 1000 + 100);
-        }
-      }
-
-      // Handle "Yes" click
-      function handleYesClick() {
-        isCelebrated = true;
-        questionState.classList.add('hidden');
-        noBtn.classList.add('hidden');
-        successState.classList.remove('hidden');
-        replayBtn.classList.remove('hidden');
-
-        mainCard.classList.remove('card-enter');
-        void mainCard.offsetWidth;
-        mainCard.classList.add('card-enter');
-
-        triggerHeartBurst();
-        setTimeout(triggerHeartBurst, 420);
-      }
-
-      // Reset everything for Replay
-      function resetPage() {
-        isCelebrated = false;
-        dodgeCount = 0;
-        yesScale = 1;
-        yesBtn.style.transform = 'scale(1)';
-
-        noBtn.classList.remove('running', 'hidden');
-        noBtn.style.left = '';
-        noBtn.style.top = '';
-        noBtn.textContent = 'No';
-
-        successState.classList.add('hidden');
-        replayBtn.classList.add('hidden');
-        questionState.classList.remove('hidden');
-
-        updateCatState(0);
-
-        mainCard.classList.remove('card-enter');
-        void mainCard.offsetWidth;
-        mainCard.classList.add('card-enter');
-      }
-
-      // Attach events for both desktop hover/click and mobile touch
-      noBtn.addEventListener('mouseenter', moveNoButton);
-      noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
-      noBtn.addEventListener('click', moveNoButton);
-
-      yesBtn.addEventListener('click', handleYesClick);
-      replayBtn.addEventListener('click', resetPage);
-
-      // Initialize
-      createBackgroundHearts();
-      updateCatState(0);
-    })();
+    replayBtn.addEventListener("click", () => {
+      count = 0;
+      catEmoji.textContent = "🥺";
+      title.textContent = "Will you forgive me?";
+      subtitle.textContent = "I'm really, truly sorry 💖";
+      yesBtn.style.transform = "scale(1)";
+      noBtn.textContent = "No";
+      noBtn.style.position = "static";
+      noBtn.style.display = "inline-block";
+      btnGroup.classList.remove("hidden");
+      replayBtn.classList.add("hidden");
+    });
   </script>
-
 </body>
 </html>
