@@ -1,0 +1,107 @@
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #fdf2f4;
+    background-image:
+      linear-gradient(rgba(244, 182, 194, 0.25) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 182, 194, 0.25) 1px, transparent 1px);
+    background-size: 28px 28px;
+    padding: 12px;
+    overflow: hidden;
+    color: #5d3a44;
+  }
+  .screen {
+    display: none;
+    width: 100%;
+    max-width: 360px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #f4b6c2;
+    border-radius: 22px;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(194, 24, 91, 0.12);
+    position: relative;
+  }
+  .screen.active { display: block; }
+  .bows { font-size: 15px; letter-spacing: 5px; margin-bottom: 6px; opacity: 0.7; }
+  .hey { color: #d32f2f; font-size: 32px; font-weight: 900; margin-bottom: 4px; }
+  .sub { font-size: 18px; font-weight: 700; color: #b71c1c; margin-bottom: 4px; }
+  .script { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 17px; color: #6d4c5d; margin-bottom: 10px; }
+  .big-emoji { font-size: 64px; line-height: 1; margin: 6px 0 10px; }
+  .btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-main { background: #c62828; color: #fff; }
+  .btn-soft { background: #fce4ec; color: #b71c1c; border: 1.5px solid #f48fb1; }
+  .btn-next { background: #ec407a; color: #fff; margin-top: 12px; padding: 9px 22px; font-size: 15px; }
+  .envelope {
+    position: relative;
+    width: 230px;
+    height: 145px;
+    background: #f8b4c4;
+    margin: 12px auto 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .envelope::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 76px solid #f294ab;
+    border-radius: 10px 10px 0 0;
+  }
+  .env-label {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #880e4f;
+    margin-top: 20px;
+  }
+  .letter-box, .heart-card {
+    background: #fff8fa;
+    border: 1.5px dashed #f48fb1;
+    border-radius: 16px;
+    padding: 16px 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: #4e342e;
+    margin: 8px 0;
+  }
+  .hug-text { font-size: 15.5px; line-height: 1.5; color: #8d4b32; font-weight: 600; margin: 6px 0 10px; }
+  .final-heart {
+    width: 150px;
+    height: 150px;
+    margin: 10px auto;
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: #fff;
+  }
+  .final-heart span { font-size: 13px; font-weight: 600; margin-top: 4px; }
+</style>
