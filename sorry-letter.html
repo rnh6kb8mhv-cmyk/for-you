@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>I made something for you 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -11,169 +12,70 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #fdf2f4;
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #fbf4ef;
       background-image:
-        linear-gradient(rgba(244, 182, 194, 0.25) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(244, 182, 194, 0.25) 1px, transparent 1px);
-      background-size: 28px 28px;
-      padding: 12px;
+        linear-gradient(rgba(232, 200, 212, 0.35) 18px, transparent 18px),
+        linear-gradient(90deg, rgba(232, 200, 212, 0.35) 18px, transparent 18px);
+      background-size: 36px 36px;
+      padding: 16px;
       overflow: hidden;
-      color: #5d3a44;
+      position: relative;
     }
+
+    /* Subtle floating bows background */
+    .bow-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      font-size: 18px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      place-items: center;
+      z-index: 0;
+    }
+
     .screen {
       display: none;
       width: 100%;
-      max-width: 360px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid #f4b6c2;
-      border-radius: 22px;
-      padding: 20px 18px;
+      max-width: 420px;
       text-align: center;
-      box-shadow: 0 10px 26px rgba(194, 24, 91, 0.12);
-      position: relative;
-    }
-    .screen.active { display: block; }
-    .bows { font-size: 15px; letter-spacing: 5px; margin-bottom: 6px; opacity: 0.7; }
-    .hey { color: #d32f2f; font-size: 32px; font-weight: 900; margin-bottom: 4px; }
-    .sub { font-size: 18px; font-weight: 700; color: #b71c1c; margin-bottom: 4px; }
-    .script { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 17px; color: #6d4c5d; margin-bottom: 10px; }
-    .big-emoji { font-size: 64px; line-height: 1; margin: 6px 0 10px; }
-    .btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
-    button {
-      border: none;
-      border-radius: 999px;
-      padding: 10px 24px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-main { background: #c62828; color: #fff; }
-    .btn-soft { background: #fce4ec; color: #b71c1c; border: 1.5px solid #f48fb1; }
-    .btn-next { background: #ec407a; color: #fff; margin-top: 12px; padding: 9px 22px; font-size: 15px; }
-    .envelope {
-      position: relative;
-      width: 230px;
-      height: 145px;
-      background: #f8b4c4;
-      margin: 12px auto 6px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .envelope::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      border-left: 115px solid transparent;
-      border-right: 115px solid transparent;
-      border-top: 76px solid #f294ab;
-      border-radius: 10px 10px 0 0;
-    }
-    .env-label {
       position: relative;
       z-index: 2;
-      background: rgba(255, 255, 255, 0.94);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #880e4f;
-      margin-top: 20px;
+      animation: fadeUp 0.45s ease;
     }
-    .letter-box, .heart-card {
-      background: #fff8fa;
-      border: 1.5px dashed #f48fb1;
-      border-radius: 16px;
-      padding: 16px 14px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 15.5px;
-      line-height: 1.5;
-      color: #4e342e;
-      margin: 8px 0;
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .hug-text { font-size: 15.5px; line-height: 1.5; color: #8d4b32; font-weight: 600; margin: 6px 0 10px; }
-    .final-heart {
-      width: 150px;
-      height: 150px;
-      margin: 10px auto;
-      background: linear-gradient(135deg, #f8bbd0, #f48fb1);
-      border-radius: 50%;
+
+    /* Screen 1 */
+    .s1-top {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 50px;
-      color: #fff;
+      gap: 10px;
+      margin-bottom: 6px;
     }
-    .final-heart span { font-size: 13px; font-weight: 600; margin-top: 4px; }
-  </style>
-</head>
-<body>
-  <div class="screen active" id="s1">
-    <div class="bows">🎀 🤍 🎀</div>
-    <div class="hey">HEY!!</div>
-    <div class="sub">I made something for you</div>
-    <div class="script">Do you want to see?</div>
-    <div class="big-emoji">🐱💐</div>
-    <div class="btn-row">
-      <button class="btn-main" onclick="go('s3')">Yes</button>
-      <button class="btn-soft" onclick="go('s2')">No</button>
-    </div>
-  </div>
-  <div class="screen" id="s2">
-    <div class="bows">🎀 💧 🎀</div>
-    <div class="sub" style="font-size:22px;">WHY DID U CLICK NO?</div>
-    <div class="big-emoji">😿</div>
-    <button class="btn-main" onclick="go('s1')">PLS TRY AGAIN</button>
-  </div>
-  <div class="screen" id="s3">
-    <div class="hey" style="font-size:28px;">HEY YOU 🤍</div>
-    <div class="envelope" onclick="go('s4')">
-      <div class="env-label">click on the letter<br>to open it 💌</div>
-    </div>
-  </div>
-  <div class="screen" id="s4">
-    <div class="bows">🎀 💌 🎀</div>
-    <div class="letter-box">
-      I'm sorry for everything I've put you through. You don't have to forgive me or have everything figured out right now. Take your time and I hope I can make things right.
-    </div>
-    <div style="font-size:36px;">🥺🐱</div>
-    <button class="btn-next" onclick="go('s5')">Click me →</button>
-  </div>
-  <div class="screen" id="s5">
-    <div class="heart-card">
-      I know I could've handled things better, and I never wanted to make you feel bad. I really do mean my apology. I hope we're okay, and I hope I can make it up to you. I hope this makes you smile. ♡
-    </div>
-    <div style="font-size:44px;">🐱💗🐱</div>
-    <button class="btn-next" onclick="go('s6')">Next →</button>
-  </div>
-  <div class="screen" id="s6">
-    <div class="bows">🎀 🤍 🎀</div>
-    <div class="hug-text">
-      And until things feel a little easier, please take care of yourself, okay? You deserve so many beautiful things. Sending you a little hug. 🫂🤍
-    </div>
-    <div style="font-size:56px;">🐻🫂🐻‍❄️</div>
-    <button class="btn-next" onclick="go('s7')">One last thing →</button>
-  </div>
-  <div class="screen" id="s7">
-    <div class="sub" style="font-size:18px; color:#880e4f;">
-      A little sorry from someone who wishes the best for you &lt;3
-    </div>
-    <div class="final-heart">
-      💖
-      <span>always here for you</span>
-    </div>
-    <button class="btn-soft" onclick="go('s1')" style="font-size:14px; padding:8px 20px;">Replay</button>
-  </div>
-  <script>
-    function go(id) {
-      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
+    .hey-title {
+      font-size: 54px;
+      font-weight: 700;
+      color: #c83232;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.8);
     }
-  </script>
-</body>
-</html>
+    .s1-sub {
+      font-size: 26px;
+      font-weight: 700;
+      color: #9e2a2b;
+      margin-bottom: 4px;
+    }
+    .s1-script {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      color: #4a37
